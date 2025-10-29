@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reportes | SGII</title>
+  <link rel="stylesheet" href="../css/adminlte.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <div class="app-wrapper">
+    <main class="app-main">
+      <div class="app-content-header">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-sm-6"><h3>Módulo de Reportes</h3></div>
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-end">
+                <!--<li class="breadcrumb-item"><a href="/pages/admin-dashboard.html">Dashboard</a></li>-->
+                <li class="breadcrumb-item active">Reportes</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-content">
+        <div class="container-fluid">
+          <div class="row g-4">
+            
+            <!-- Tarjeta: Generar reporte -->
+            <div class="col-md-4">
+              <div class="card text-center shadow-lg border-success">
+                <div class="card-body">
+                  <i class="bi bi-graph-up fs-1 text-success"></i>
+                  <h5 class="card-title mt-3">Generar Reporte</h5>
+                  <p class="card-text">Crea reportes personalizados de inventario, productos o movimientos.</p>
+                  <a href="generar_reporte.html" class="btn btn-success">Ir</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta: Vista previa -->
+            <div class="col-md-4">
+              <div class="card text-center shadow-lg border-primary">
+                <div class="card-body">
+                  <i class="bi bi-eye fs-1 text-primary"></i>
+                  <h5 class="card-title mt-3">Vista Previa</h5>
+                  <p class="card-text">Visualiza el contenido del reporte antes de exportarlo o enviarlo.</p>
+                  <a href="vista_previa.html" class="btn btn-primary">Ir</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta: Exportar PDF -->
+            <div class="col-md-4">
+              <div class="card text-center shadow-lg border-danger">
+                <div class="card-body">
+                  <i class="bi bi-file-earmark-pdf fs-1 text-danger"></i>
+                  <h5 class="card-title mt-3">Exportar a PDF</h5>
+                  <p class="card-text">Convierte tu reporte a formato PDF con jsPDF (próximamente).</p>
+                  <a href="exportar_pdf.html" class="btn btn-danger">Ir</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta: Enviar por correo -->
+            <div class="col-md-6">
+              <div class="card text-center shadow-lg border-warning">
+                <div class="card-body">
+                  <i class="bi bi-envelope-paper fs-1 text-warning"></i>
+                  <h5 class="card-title mt-3">Enviar por Correo</h5>
+                  <p class="card-text">Envía reportes directamente por email con EmailJS (integración futura).</p>
+                  <a href="enviar_correo.html" class="btn btn-warning text-white">Ir</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta: Resumen de inventario -->
+            <div class="col-md-6">
+              <div class="card text-center shadow-lg border-info">
+                <div class="card-body">
+                  <i class="bi bi-clipboard-data fs-1 text-info"></i>
+                  <h5 class="card-title mt-3">Resumen de Inventario</h5>
+                  <p class="card-text">Consulta un resumen general de stock y movimientos recientes.</p>
+                  <a href="resumen_inventario.html" class="btn btn-info text-white">Ir</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

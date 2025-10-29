@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Historial de Movimientos | SGII</title>
+  <link rel="stylesheet" href="../css/adminlte.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <div class="app-wrapper">
+    <main class="app-main">
+
+      <!--  Encabezado -->
+      <div class="app-content-header">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-sm-6"><h3>Historial de Movimientos</h3></div>
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-end">
+                <li class="breadcrumb-item"><a href="movimientos.html">Movimientos</a></li>
+                <li class="breadcrumb-item active">Historial</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--  Contenido principal -->
+      <div class="app-content">
+        <div class="container-fluid">
+
+          <!--  Filtros -->
+          <div class="card shadow-sm mb-4">
+            <div class="card-header bg-secondary text-white">
+              <h5 class="mb-0"><i class="bi bi-funnel"></i> Filtros de búsqueda</h5>
+            </div>
+            <div class="card-body">
+              <form id="filtroMovimientos" class="row g-3 align-items-end">
+                <div class="col-md-3">
+                  <label class="form-label">Fecha desde</label>
+                  <input type="date" class="form-control" id="fechaDesde">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Fecha hasta</label>
+                  <input type="date" class="form-control" id="fechaHasta">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Tipo</label>
+                  <select class="form-select" id="tipoMovimiento">
+                    <option value="">Todos</option>
+                    <option value="entrada">Entrada</option>
+                    <option value="salida">Salida</option>
+                    <option value="ajuste">Ajuste</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Producto</label>
+                  <input type="text" class="form-control" id="productoFiltro" placeholder="Ej: Aceite, Arroz...">
+                </div>
+                <div class="col-12 text-end">
+                  <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Buscar</button>
+                  <button type="button" id="btnReset" class="btn btn-outline-secondary"><i class="bi bi-x-circle"></i> Limpiar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!--  Tabla del historial -->
+          <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0"><i class="bi bi-clock-history"></i> Resultados del Historial</h5>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>ID</th>
+                      <th>Producto</th>
+                      <th>Tipo</th>
+                      <th>Cantidad</th>
+                      <th>Fecha</th>
+                      <th>Observaciones</th>
+                      <th>Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaHistorial">
+                    <!--  Se genera dinámicamente -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!--  Paginación -->
+              <nav aria-label="Paginación" class="mt-3">
+                <ul class="pagination justify-content-center" id="paginacion">
+                  <!-- Se carga dinámicamente -->
+                </ul>
+              </nav>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    //  Datos simulados (mock) para pruebas locales
+    const movimientos = [
+      { id: 1, producto: "Arroz Diana 500g", tipo: "entrada", cantidad: 100, fecha: "2025-10-01", observaciones: "Compra proveedor El Campo" },
+      { id: 2, producto: "Aceite Premier 1L", tipo: "salida", cantidad: 20, fecha: "2025-10-03", observaciones: "Venta mostrador" },
+      { id: 3, producto: "Leche Alquería 1L", tipo: "entrada", cantidad: 50, fecha: "2025-10-05", observaciones: "Compra mayorista" },
+      { id: 4, producto: "Pan Tajado Bimbo", tipo: "ajuste", cantidad: 2, fecha: "2025-10-07", observaciones: "Vencimiento" },
+      { id: 5, producto: "Azúcar Incauca 1kg", tipo: "entrada", cantidad: 80, fecha: "2025-10-10", observaciones: "Reposición semanal" },
+      { id: 6, producto: "Café Sello Rojo 250g", tipo: "salida", cantidad: 10, fecha: "2025-10-12", observaciones: "Venta al cliente" },
+      { id: 7, producto: "Sal Refisal 1kg", tipo: "ajuste", cantidad: 1, fecha: "2025-10-15", observaciones: "Diferencia inventario" }
+    ];
+
+    //  Parámetros de paginación simulada
+    const filasPorPagina = 5;
+    let paginaActual = 1;
+    let movimientosFiltrados = [...movimientos];
+
+    const tabla = document.getElementById("tablaHistorial");
+    const paginacion = document.getElementById("paginacion");
+
+    //  Función principal para mostrar datos en tabla
+    function renderizarTabla() {
+      tabla.innerHTML = "";
+      const inicio = (paginaActual - 1) * filasPorPagina;
+      const fin = inicio + filasPorPagina;
+      const pageItems = movimientosFiltrados.slice(inicio, fin);
+
+      if (pageItems.length === 0) {
+        tabla.innerHTML = `<tr><td colspan="7" class="text-center text-muted">No se encontraron movimientos.</td></tr>`;
+        return;
+      }
+
+      pageItems.forEach(m => {
+        tabla.innerHTML += `
+          <tr>
+            <td>${m.id}</td>
+            <td>${m.producto}</td>
+            <td>
+              <span class="badge bg-${m.tipo === 'entrada' ? 'success' : m.tipo === 'salida' ? 'danger' : 'warning'} text-uppercase">${m.tipo}</span>
+            </td>
+            <td>${m.cantidad}</td>
+            <td>${m.fecha}</td>
+            <td>${m.observaciones}</td>
+            <td>
+              <a href="ver_movimiento.html?id=${m.id}" class="btn btn-info btn-sm text-white">
+                <i class="bi bi-eye"></i>
+              </a>
+            </td>
+          </tr>`;
+      });
+
+      renderizarPaginacion();
+    }
+
+    //  Construcción de la paginación
+    function renderizarPaginacion() {
+      paginacion.innerHTML = "";
+      const totalPaginas = Math.ceil(movimientosFiltrados.length / filasPorPagina);
+
+      for (let i = 1; i <= totalPaginas; i++) {
+        paginacion.innerHTML += `
+          <li class="page-item ${i === paginaActual ? "active" : ""}">
+            <button class="page-link" onclick="cambiarPagina(${i})">${i}</button>
+          </li>`;
+      }
+    }
+
+    function cambiarPagina(num) {
+      paginaActual = num;
+      renderizarTabla();
+    }
+
+    //  Filtrado por criterios
+    document.getElementById("filtroMovimientos").addEventListener("submit", e => {
+      e.preventDefault();
+      const desde = document.getElementById("fechaDesde").value;
+      const hasta = document.getElementById("fechaHasta").value;
+      const tipo = document.getElementById("tipoMovimiento").value;
+      const producto = document.getElementById("productoFiltro").value.toLowerCase();
+
+      movimientosFiltrados = movimientos.filter(m => {
+        const cumpleFechaDesde = !desde || m.fecha >= desde;
+        const cumpleFechaHasta = !hasta || m.fecha <= hasta;
+        const cumpleTipo = !tipo || m.tipo === tipo;
+        const cumpleProducto = !producto || m.producto.toLowerCase().includes(producto);
+        return cumpleFechaDesde && cumpleFechaHasta && cumpleTipo && cumpleProducto;
+      });
+
+      paginaActual = 1;
+      renderizarTabla();
+    });
+
+    //  Botón limpiar filtros
+    document.getElementById("btnReset").addEventListener("click", () => {
+      document.getElementById("filtroMovimientos").reset();
+      movimientosFiltrados = [...movimientos];
+      paginaActual = 1;
+      renderizarTabla();
+    });
+
+    document.addEventListener("DOMContentLoaded", renderizarTabla);
+  </script>
+</body>
+</html>

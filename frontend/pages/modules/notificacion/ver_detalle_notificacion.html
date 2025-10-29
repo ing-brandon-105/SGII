@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalle de Notificación | SGII</title>
+  <link rel="stylesheet" href="../css/adminlte.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <div class="app-wrapper">
+    <main class="app-main">
+      
+      <!--  Encabezado -->
+      <div class="app-content-header">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-sm-6"><h3>Detalle de Notificación</h3></div>
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-end">
+                <!--<li class="breadcrumb-item"><a href="/pages/admin-dashboard.html">Dashboard</a></li>-->
+                <li class="breadcrumb-item"><a href="centro_notificaciones.html">Notificaciones</a></li>
+                <li class="breadcrumb-item active">Detalle</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--  Contenido -->
+      <div class="app-content">
+        <div class="container-fluid">
+          <div class="card shadow-lg">
+            <div class="card-header bg-warning text-dark">
+              <h5><i class="bi bi-bell"></i> Información de la Notificación</h5>
+            </div>
+
+            <div class="card-body">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Título:</label>
+                  <p id="titulo" class="border rounded p-2 bg-light"></p>
+                </div>
+
+                <div class="col-md-3">
+                  <label class="form-label fw-bold">Tipo:</label>
+                  <p id="tipo" class="border rounded p-2 bg-light"></p>
+                </div>
+
+                <div class="col-md-3">
+                  <label class="form-label fw-bold">Fecha:</label>
+                  <p id="fecha" class="border rounded p-2 bg-light"></p>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label fw-bold">Descripción:</label>
+                  <p id="descripcion" class="border rounded p-3 bg-light text-secondary"></p>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label fw-bold">Estado:</label>
+                  <p id="estado" class="border rounded p-2 bg-light"></p>
+                </div>
+              </div>
+
+              <div class="mt-4 text-end">
+                <a href="centro_notificaciones.html" class="btn btn-secondary">
+                  <i class="bi bi-arrow-left"></i> Volver al Centro
+                </a>
+                <button id="btnEliminar" class="btn btn-danger">
+                  <i class="bi bi-x-circle"></i> Eliminar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    //  Simulación de datos (en versión real se obtendrá desde API /notificaciones/:id)
+    const notificacionesSimuladas = [
+      {
+        id: 1,
+        titulo: "Stock bajo en producto",
+        tipo: "Alerta",
+        fecha: "2025-10-12",
+        descripcion: "El producto 'Cable HDMI' ha alcanzado el umbral mínimo de inventario (5 unidades restantes).",
+        estado: "Pendiente"
+      },
+      {
+        id: 2,
+        titulo: "Entrada registrada correctamente",
+        tipo: "Información",
+        fecha: "2025-10-10",
+        descripcion: "Se ha ingresado correctamente un lote de 30 unidades del producto 'Mouse Gamer'.",
+        estado: "Leída"
+      },
+      {
+        id: 3,
+        titulo: "Error en sincronización",
+        tipo: "Error",
+        fecha: "2025-10-09",
+        descripcion: "No fue posible sincronizar con el servidor remoto. Revise su conexión o contacte al administrador.",
+        estado: "Pendiente"
+      }
+    ];
+
+    //  Obtener ID desde la URL
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get("id"));
+
+    const notificacion = notificacionesSimuladas.find(n => n.id === id);
+
+    if (notificacion) {
+      document.getElementById("titulo").textContent = notificacion.titulo;
+      document.getElementById("tipo").textContent = notificacion.tipo;
+      document.getElementById("fecha").textContent = notificacion.fecha;
+      document.getElementById("descripcion").textContent = notificacion.descripcion;
+      document.getElementById("estado").innerHTML = notificacion.estado === "Leída"
+        ? '<span class="badge bg-secondary">Leída</span>'
+        : '<span class="badge bg-warning text-dark">Pendiente</span>';
+    } else {
+      document.querySelector(".card-body").innerHTML = `
+        <div class="alert alert-danger text-center">
+          <i class="bi bi-exclamation-triangle"></i> No se encontró la notificación solicitada.
+        </div>
+        <div class="text-center">
+          <a href="centro_notificaciones.html" class="btn btn-primary mt-3">
+            <i class="bi bi-arrow-left"></i> Volver al Centro
+          </a>
+        </div>
+      `;
+    }
+
+    //  Eliminar (simulado)
+    document.getElementById("btnEliminar").addEventListener("click", () => {
+      if (confirm("¿Seguro que deseas eliminar esta notificación?")) {
+        alert("Notificación eliminada (simulada).");
+        window.location.href = "centro_notificaciones.html";
+      }
+    });
+  </script>
+</body>
+</html>

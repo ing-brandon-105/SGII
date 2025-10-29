@@ -1,0 +1,58 @@
+/* ======== SIDEBAR ======== */
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background-color: #212529;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s;
+}
+
+.sidebar-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar .nav-link {
+  padding: 12px 20px;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.sidebar .nav-link:hover {
+  background-color: #0d6efd;
+  color: white !important;
+}
+
+.sidebar .nav-link.active {
+  background-color: #0d6efd;
+  font-weight: 500;
+}
+
+.sidebar-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ======== PAGE CONTENT ======== */
+#page-content-wrapper {
+  margin-left: 240px;
+  min-height: 100vh;
+}
+
+body {
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ======== CARD & TABLE ======== */
+.card-header {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.table th,
+.table td {
+  vertical-align: middle;
+}

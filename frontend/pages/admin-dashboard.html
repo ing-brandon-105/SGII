@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>SGII | Panel Administrador</title>
+
+  <!-- 🔹 Meta -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="BranSoft" />
+  <meta name="description" content="Panel principal del Sistema de Gestión de Inventario Interno (SGII)" />
+
+  <!-- 🔹 Fuentes y estilos -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../css/adminlte.css" />
+
+  <!-- 🔹 Librerías adicionales -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.10.1/styles/overlayscrollbars.min.css" />
+</head>
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+
+  <div class="app-wrapper">
+
+    <!-- 🔹 Navbar -->
+    <nav class="app-header navbar navbar-expand bg-body">
+      <div class="container-fluid">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+              <i class="bi bi-list"></i>
+            </a>
+          </li>
+          <li class="nav-item d-none d-md-block"><a href="#" class="nav-link">Inicio</a></li>
+          <li class="nav-item d-none d-md-block"><a href="#" class="nav-link">Contacto</a></li>
+        </ul>
+
+        <ul class="navbar-nav ms-auto">
+          <!-- Pantalla completa -->
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-lte-toggle="fullscreen">
+              <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
+              <i data-lte-icon="minimize" class="bi bi-fullscreen-exit" style="display: none"></i>
+            </a>
+          </li>
+
+          <!-- Menú usuario -->
+          <li class="nav-item dropdown user-menu">
+            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+              <img src="../../../assets/img/Bradon_.JPG" class="user-image rounded-circle shadow" alt="User Image" />
+              <span class="d-none d-md-inline" id="nombreUsuario">Administrador</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+              <li class="user-header text-bg-primary">
+                <img src="../../../assets/img/Bradon_.JPG" class="rounded-circle shadow" alt="User Image" />
+                <p>
+                  <span id="rolUsuario">Administrador</span>
+                  <small>Miembro desde Jun. 2023</small>
+                </p>
+              </li>
+              <li class="user-footer">
+                <a href="#" class="btn btn-default btn-flat">Perfil</a>
+                <a href="#" id="logoutBtn" class="btn btn-default btn-flat float-end text-danger">Cerrar sesión</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 🔹 Sidebar -->
+    <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+      <div class="sidebar-brand">
+        <a href="#" class="brand-link">
+          <img src="../assets/img/SGII.png" alt="Logo" class="brand-image opacity-75 shadow" />
+          <span class="brand-text fw-light">SGII</span>
+        </a>
+      </div>
+
+      <div class="sidebar-wrapper">
+        <nav class="mt-2">
+          <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
+            <li class="nav-item">
+              <a href="admin-dashboard.html" class="nav-link active">
+                <i class="nav-icon bi bi-speedometer2"></i>
+                <p>Panel Principal</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="modules/gestion_productos/productos.html" class="nav-link"><i class="nav-icon bi bi-box"></i><p>Gestión de Productos</p></a>
+            </li>
+            <li class="nav-item">
+              <a href="modules/gestion_categoria/categorias.html" class="nav-link"><i class="nav-icon bi bi-tags"></i><p>Gestión de Categorías</p></a>
+            </li>
+            <li class="nav-item">
+              <a href="modules/gestion_movimientos/movimientos.html" class="nav-link"><i class="nav-icon bi bi-archive"></i><p>Gestion de Movimientos</p></a>
+            </li>
+            <li class="nav-item">
+              <a href="modules/gestion_usuario/usuarios.html" class="nav-link"><i class="nav-icon bi bi-person"></i><p>Gestión de Usuarios</p></a>
+            </li>
+            <li class="nav-item">
+              <a href="modules\reportes\reportes.html" class="nav-link"><i class="nav-icon bi bi-bar-chart"></i><p>Reportes</p></a>
+            </li>
+            <li class="nav-item">
+              <a href="modules\notificacion\centro_notificaciones.html" class="nav-link"><i class="bi-bell"></i><p>Notificacion</p></a>
+            </li>
+            <li class="nav-item">
+              <a href="#" id="cerrarSesionSidebar" class="nav-link text-danger">
+                <i class="nav-icon bi bi-box-arrow-right"></i>
+                <p>Cerrar sesión</p>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- 🔹 Contenido principal -->
+    <main class="app-main">
+      <div class="app-content-header">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-sm-6"><h3 class="mb-0">Panel de Administración</h3></div>
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-end">
+                <li class="breadcrumb-item"><a href="#">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-content">il
+        <div class="container-fluid">
+
+          <!-- Aquí puedo poner tarjetas o información dinámica -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Bienvenido al Sistema de Inventario</h3>
+            </div>
+            <div class="card-body">
+              <p>Desde este panel, el administrador puede gestionar Productos, Categorias, Movimientos, Usuarios, Reportes, Notificaciones .</p>
+              <p> Profe..! use el menu lateral para navegar entre las diferentes secciones del sistema.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="float-end d-none d-sm-inline">SGII - Sistema de Gestión de Inventario Interno</div>
+      <strong>&copy; 2024 <a href="#" class="text-decoration-none">BranSoft</a>.</strong> Todos los derechos reservados.
+    </footer>
+  </div>
+
+  <!-- 🔹 Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/adminlte.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Cerrar sesión
+      document.getElementById("logoutBtn").addEventListener("click", cerrarSesion);
+      document.getElementById("cerrarSesionSidebar").addEventListener("click", cerrarSesion);
+    });
+
+    function cerrarSesion() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>

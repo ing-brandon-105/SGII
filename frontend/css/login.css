@@ -1,0 +1,170 @@
+:root {
+  /* Regla 60-30-10 */
+  --color-bg: #f5f2e7;           /* 60% fondo cálido */
+  --color-secondary: #7a3e2e;    /* 30% estructura */
+  --color-accent: #d32f2f;       /* 10% acción */
+  --color-accent-light: #fbc02d; /* acento luminoso */
+  --text-primary: #3e2723;
+}
+
+/* Modo alto contraste */
+body.high-contrast {
+  --color-bg: #ffffff;
+  --color-secondary: #000000;
+  --color-accent: #ff0000;
+  --color-accent-light: #ffff00;
+  --text-primary: #000000;
+}
+
+/* General */
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: var(--color-bg);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background-color: var(--color-secondary);
+  text-align: center;
+  padding: 20px 10px;
+}
+
+header img {
+  width: 70px;
+  height: auto;
+}
+
+header h2 {
+  margin: 10px 0 0;
+  font-weight: 800;
+  color: var(--color-accent-light);
+}
+
+header p {
+  margin: 5px 0 0;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+/* Caja central */
+.login-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 420px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
+  padding: 25px;
+}
+
+/* Roles */
+.role-tabs {
+  display: flex;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.role-btn {
+  flex: 1;
+  padding: 12px;
+  background-color: var(--color-accent-light);
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.role-btn.active {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+/* Inputs */
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.input-group input:focus {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+/* Botón principal */
+.btn-primary {
+  width: 100%;
+  background-color: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #b71c1c;
+}
+
+.forgot {
+  display: block;
+  margin-top: 15px;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--color-secondary);
+  text-decoration: none;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+footer {
+  background-color: var(--color-secondary);
+  text-align: center;
+  padding: 10px;
+  color: #fff;
+  font-size: 0.9rem;
+  position: relative;
+}
+
+.accessibility {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 0.8rem;
+}
+
+.accessibility input {
+  margin-right: 5px;
+}

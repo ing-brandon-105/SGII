@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestión de Categorías | SGII</title>
+
+  <!-- bootstrap icons + bootstrap CSS (CDN) -->
+  <link rel="stylesheet" href="../css/adminlte.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+</head>
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <div class="app-wrapper">
+    <main class="app-main">
+
+      <!--  HEADER / BREADCRUMB -->
+
+      <div class="app-content-header">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-sm-6">
+              <h3 class="mb-0">Gestión de Categorías</h3>
+            </div>
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-end">
+                <li class="breadcrumb-item"><a href="/pages/admin-dashboard.html">Dashboard</a></li>
+                <li class="breadcrumb-item active">Categorías</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta principal con botón de crear y tabla -->
+      <div class="app-content">
+        <div class="container-fluid">
+
+          <!-- Botón para crear categoría -->
+          <div class="mb-3 text-end">
+            <!-- ruta relativa -->
+            <a href="crear_categoria.html" class="btn btn-primary">
+              <i class="bi bi-plus-circle"></i> Nueva Categoría
+            </a>
+          </div>
+
+          <!-- Card con tabla -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Lista de Categorías</h3>
+            </div>
+
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                  <thead class="table-dark">
+                    <tr>
+                      <!-- Cabeceras alineadas con la tabla categoria(id_categoria,nombre,descripcion,estado,fecha_creacion) -->
+                      <th>ID</th>
+                      <th>Nombre</th>
+                      <th>Descripción</th>
+                      <th>Estado</th>
+                      <th>Fecha Creación</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaCategorias">
+                    <!-- filas inyectadas por JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!--MODAL: Confirmación eliminación -->
+  <div class="modal fade" id="modalEliminarCategoria" tabindex="-1" aria-labelledby="modalEliminarCategoriaLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title" id="modalEliminarCategoriaLabel">Eliminar Categoría</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          ¿Estás seguro que deseas eliminar esta categoría?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="confirmarEliminarCategoriaBtn" class="btn btn-danger">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ---------- Referencias DOM ----------
+    const tablaCategorias = document.getElementById('tablaCategorias');
+    const modalEliminar = document.getElementById('modalEliminarCategoria');
+    const btnConfirmarEliminar = document.getElementById('confirmarEliminarCategoriaBtn');
+
+    // ---------- Simulación de datos (reemplazar por fetch al backend) ----------
+    // Nota: Los campos reflejan la tabla `categoria` del modelo SQL (id_categoria,nombre,descripcion,estado,fecha_creacion)
+    const categoriasSimuladas = [
+      { id_categoria: 1, nombre: 'Granos y Cereales', descripcion: 'Arroz, lentejas, fríjoles, maíz', estado: 'activa', fecha_creacion: '2025-08-01 09:00:00' },
+      { id_categoria: 2, nombre: 'Bebidas', descripcion: 'Aguas, gaseosas, jugos, cervezas', estado: 'activa', fecha_creacion: '2025-08-03 10:30:00' },
+      { id_categoria: 3, nombre: 'Lácteos', descripcion: 'Leche, yogur, quesos', estado: 'activa', fecha_creacion: '2025-08-05 12:00:00' },
+      { id_categoria: 4, nombre: 'Aseo e Higiene', descripcion: 'Detergentes, jabones, papel higiénico', estado: 'activa', fecha_creacion: '2025-08-06 08:45:00' }
+    ];
+
+    // ---------- Renderización de la tabla ----------
+    // Mantengo la función simple y equivalente a la de productos para facilitar la lectura
+    function renderCategorias(list) {
+      tablaCategorias.innerHTML = '';
+
+      if (!list || list.length === 0) {
+        tablaCategorias.innerHTML = `<tr><td colspan="6" class="text-center text-muted">No hay categorías registradas</td></tr>`;
+        return;
+      }
+
+      list.forEach(cat => {
+        // Uso de campos exactamente como vendrán del backend (id_categoria, nombre, descripcion, estado, fecha_creacion)
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${cat.id_categoria}</td>
+          <td>${escapeHtml(cat.nombre)}</td>
+          <td>${escapeHtml(cat.descripcion || '')}</td>
+          <td>${escapeHtml(cat.estado || '')}</td>
+          <td>${escapeHtml(cat.fecha_creacion || '')}</td>
+          <td>
+            <!-- href relativos (misma carpeta) manteniendo el estilo de routing del proyecto -->
+            <a href="ver_categoria.html?id=${cat.id_categoria}" class="btn btn-info btn-sm" title="Ver"><i class="bi bi-eye"></i></a>
+            <a href="editar_categoria.html?id=${cat.id_categoria}" class="btn btn-warning btn-sm text-white" title="Editar"><i class="bi bi-pencil"></i></a>
+            <button class="btn btn-danger btn-sm" onclick="confirmarEliminar(${cat.id_categoria})" title="Eliminar"><i class="bi bi-trash"></i></button>
+          </td>
+        `;
+        tablaCategorias.appendChild(row);
+      });
+    }
+
+    // Sanitizador simple para evitar XSS en la demo 
+    function escapeHtml(str) {
+      if (!str && str !== 0) return '';
+      return String(str).replace(/[&<>"'`=\/]/g, s => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;', "'":'&#39;','/':'&#x2F;','`':'&#x60;','=':'&#x3D;'
+      })[s]);
+    }
+
+    //  Cargar categorías (punto único para fetch mas  adelante)
+    async function cargarCategorias() {
+      // Ejemplo:
+      // try {
+      //   const resp = await fetch('/api/categorias'); // Ajusta la ruta según tu backend
+      //   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      //   const data = await resp.json();
+      //   renderCategorias(data);
+      // } catch (err) {
+      //   console.error('Error cargando categorías:', err);
+      //   // fallback a simuladas
+      //   renderCategorias(categoriasSimuladas);
+      // }
+      renderCategorias(categoriasSimuladas);
+    }
+
+    // Confirmar eliminación (abre modal y asigna handler) 
+    function confirmarEliminar(id_categoria) {
+      // asigno el handler del botón de confirmación para este id
+      btnConfirmarEliminar.onclick = () => eliminarCategoria(id_categoria);
+      // abro modal
+      new bootstrap.Modal(modalEliminar).show();
+    }
+
+    // ---------- Eliminar categoría (simulación) ----------
+    async function eliminarCategoria(id_categoria) {
+      // Ejemplo:
+      // const resp = await fetch(`/api/categorias/${id_categoria}`, { method: 'DELETE' });
+      // if (resp.ok) { await cargarCategorias(); ... }
+      // Simulación simple: filtro la lista y recargo la tabla
+      const idx = categoriasSimuladas.findIndex(c => c.id_categoria === id_categoria);
+      if (idx !== -1) {
+        categoriasSimuladas.splice(idx, 1);
+      }
+      // recargo la vista
+      cargarCategorias();
+      // cierro modal
+      bootstrap.Modal.getInstance(modalEliminar).hide();
+      // feedback rápido
+      alert(`Categoría eliminada (simulado): ID ${id_categoria}`);
+    }
+
+    // Inicializador 
+    document.addEventListener('DOMContentLoaded', () => {
+      cargarCategorias();
+    });
+
+  </script>
+</body>
+</html>

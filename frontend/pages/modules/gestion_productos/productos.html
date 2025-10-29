@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Gestión de Productos | SGII</title>
+  <link rel="stylesheet" href="../css/adminlte.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+
+  <div class="app-wrapper">
+
+    <main class="app-main">
+      <div class="app-content-header">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-sm-6"><h3 class="mb-0">Gestión de Productos</h3></div>
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-end">
+                <li class="breadcrumb-item"><a href="/pages/admin-dashboard.html">Dashboard</a></li>
+                <li class="breadcrumb-item active">Productos</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-content">
+        <div class="container-fluid">
+
+          <!--  Botón para crear nuevo producto -->
+          <div class="mb-3 text-end">
+            <a href="crear_producto.html" class="btn btn-primary">
+              <i class="bi bi-plus-circle"></i> Nuevo Producto
+            </a>
+          </div>
+
+          <!--  Tabla de productos -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Lista de Productos</h3>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                  <thead class="table-dark">
+                    <tr>
+                    <th>SKU</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Unidad</th>
+                    <th>Stock</th>
+                    <th>Precio (COP)</th>
+                    <th>Código Barras</th>
+                    <th>Estado</th>
+                    <th>Última Actualización</th>
+                    <th>Acciones</th>
+                  </tr>
+                  </thead>
+                  <tbody id="tablaProductos">
+                    <!-- Los productos se cargarán dinámicamente desde la base de datos -->
+                    <!-- Aquí va el JS que traerá los datos más adelante -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- 🔹 Modal Eliminar (confirmación) -->
+  <div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="modalEliminarLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title" id="modalEliminarLabel">Eliminar Producto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          ¿Estás seguro que deseas eliminar este producto?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="confirmarEliminarBtn" class="btn btn-danger">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔹 Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    //  Aquí va la lógica para cargar productos desde la base de datos
+    // profe Por ahora, lo dejamos vacío con datos de ejemplo simulados
+
+    const tablaProductos = document.getElementById("tablaProductos");
+
+    const productosEjemplo =[
+  {
+    id_producto: 1,
+    sku: "ARZ-001",
+    nombre: "Arroz Roa 1Kg",
+    descripcion: "Grano de arroz blanco tipo exportación",
+    precio: 4500.00,
+    cantidad_stock: 125.000,
+    unidad_medida: { id_unidad: 1, nombre: "Kilogramo", abreviatura: "kg" },
+    categoria: { id_categoria: 1, nombre: "Granos" },
+    codigo_barras: "7701023456789",
+    fecha_actualizacion: "2025-10-19 09:45:00",
+    activo: 1
+  },
+  {
+    id_producto: 2,
+    sku: "ACE-002",
+    nombre: "Aceite Premier 1L",
+    descripcion: "Aceite vegetal refinado tipo premium",
+    precio: 9800.00,
+    cantidad_stock: 84.500,
+    unidad_medida: { id_unidad: 2, nombre: "Litro", abreviatura: "L" },
+    categoria: { id_categoria: 2, nombre: "Aceites y Grasas" },
+    codigo_barras: "7701234567890",
+    fecha_actualizacion: "2025-10-18 14:20:00",
+    activo: 1
+  },
+  {
+    id_producto: 3,
+    sku: "AZC-003",
+    nombre: "Azúcar Manuelita 1Kg",
+    descripcion: "Azúcar blanca refinada de alta pureza",
+    precio: 4200.00,
+    cantidad_stock: 200.000,
+    unidad_medida: { id_unidad: 1, nombre: "Kilogramo", abreviatura: "kg" },
+    categoria: { id_categoria: 3, nombre: "Endulzantes" },
+    codigo_barras: "7709988776655",
+    fecha_actualizacion: "2025-10-17 08:10:00",
+    activo: 1
+  },
+  {
+    id_producto: 4,
+    sku: "LCH-004",
+    nombre: "Leche Colanta 1L",
+    descripcion: "Leche entera pasteurizada en bolsa",
+    precio: 4200.00,
+    cantidad_stock: 60.000,
+    unidad_medida: { id_unidad: 2, nombre: "Litro", abreviatura: "L" },
+    categoria: { id_categoria: 4, nombre: "Lácteos" },
+    codigo_barras: "7701234000009",
+    fecha_actualizacion: "2025-10-16 18:55:00",
+    activo: 1
+  }
+];
+
+    function cargarProductos() {
+      tablaProductos.innerHTML = "";
+      productosEjemplo.forEach(p => {
+        const fila = `
+          <tr>
+            <td>${p.sku}</td>
+            <td>${p.nombre}</td>
+            <td>${p.categoria.nombre}</td>
+            <td>${p.unidad_medida.abreviatura}</td>
+            <td>${p.cantidad_stock.toFixed(3)}</td>
+            <td>${p.precio.toLocaleString("es-CO", { style: "currency", currency: "COP" })}</td>
+            <td>${p.codigo_barras || "-"}</td>
+            <td>${p.activo ? "Activo" : "Inactivo"}</td>
+            <td>${p.fecha_actualizacion}</td> 
+            <td>
+              <a href="ver_producto.html?id=${p.id}" class="btn btn-info btn-sm"><i class="bi bi-eye"></i></a>
+              <a href="editar_producto.html?id=${p.id}" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i></a>
+              <button class="btn btn-danger btn-sm" onclick="confirmarEliminar(${p.id})"><i class="bi bi-trash"></i></button>
+            </td>
+          </tr>
+        `;
+        tablaProductos.innerHTML += fila;
+      });
+    }
+
+    function confirmarEliminar(id) {
+      // Guarda ID del producto a eliminar (en variable global o dataset)
+      document.getElementById("confirmarEliminarBtn").onclick = () => eliminarProducto(id);
+      new bootstrap.Modal(document.getElementById("modalEliminar")).show();
+    }
+
+    function eliminarProducto(id) {
+      //  Aquí iría la lógica para eliminar en la base de datos
+      alert("Producto eliminado (simulado): ID " + id);
+      // Recarga tabla
+      cargarProductos();
+      bootstrap.Modal.getInstance(document.getElementById("modalEliminar")).hide();
+    }
+
+    document.addEventListener("DOMContentLoaded", cargarProductos);
+  </script>
+</body>
+</html>

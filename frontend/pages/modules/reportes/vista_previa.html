@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Vista Previa | SGII</title>
+  <link rel="stylesheet" href="../css/adminlte.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <div class="app-wrapper">
+    <main class="app-main">
+      <div class="app-content-header">
+        <div class="container-fluid">
+          <h3>Vista Previa del Reporte</h3>
+        </div>
+      </div>
+
+      <div class="app-content">
+        <div class="container-fluid">
+          <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+              <h5><i class="bi bi-eye"></i> Datos generados</h5>
+            </div>
+            <div class="card-body">
+              <table class="table table-striped table-bordered">
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Tipo</th><th>Producto</th><th>Cantidad</th><th>Fecha</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaPreview"></tbody>
+              </table>
+
+              <div class="text-end mt-3">
+                <a href="reportes.html" class="btn btn-secondary">Volver</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // 🔗 GET /reportes/ultimo (para cargar la vista previa)
+    const datosSimulados = [
+      { id: 1, tipo: "Entrada", producto: "Arroz Pinillar", cantidad: 10, fecha: "2025-10-10" },
+      { id: 2, tipo: "Salida", producto: "Lenteja Olimpica", cantidad: 5, fecha: "2025-10-11" }
+    ];
+
+    const tabla = document.getElementById("tablaPreview");
+    datosSimulados.forEach(d => {
+      tabla.innerHTML += `<tr>
+        <td>${d.id}</td><td>${d.tipo}</td><td>${d.producto}</td>
+        <td>${d.cantidad}</td><td>${d.fecha}</td></tr>`;
+    });
+  </script>
+</body>
+</html>
